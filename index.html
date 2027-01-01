@@ -1,0 +1,252 @@
+<!doctype html><html lang="th"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe3ea">
+<title>ตารางเวรของฉัน</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ตารางเวร">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--ink:#45283a;--mut:#7d5d70;--line:#f3d5de;--bg:#fff3f6;--card:#fff;--rose:#c2375f;--rose-s:#ffe3ea;--mint:#1f7a6b;--mint-s:#d9f3ec;--err:#a83200;
+--head:"Mali","Noto Sans Thai",Thonburi,Tahoma,sans-serif;--body:"Noto Sans Thai",Thonburi,"Sarabun","Leelawadee UI",Tahoma,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-wrap:anywhere}
+main{max-width:920px;margin:auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(104px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1,h2,h3,.num{font-family:var(--head);line-height:1.35}
+h1{font-size:22px}h2{font-size:18px;margin-bottom:10px}.num{font-variant-numeric:tabular-nums;font-weight:700}
+.mut{color:var(--mut);font-size:14px}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid #7a5bd0;outline-offset:2px}
+input:not([type=checkbox]){width:100%;height:48px;font-size:16px;border:1.5px solid var(--line);border-radius:14px;background:#fff;padding:0 12px}
+input::placeholder{color:#a48b98}input[type=checkbox]{width:22px;height:22px;accent-color:var(--rose);flex:none}
+input.bad{border-color:var(--err);background:#fff0ea}
+.card{background:var(--card);border-radius:22px;padding:16px;margin-top:14px;box-shadow:0 2px 10px #c2375f14}
+[hidden]{display:none!important}
+
+/* ส่วนหัว */
+.hero{display:flex;align-items:flex-end;gap:10px}
+.hero svg{width:104px;flex:none;display:block}.hero>div{flex:1;padding-bottom:14px}
+.mon{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:99px;padding:4px;box-shadow:0 2px 10px #c2375f14}
+.mon b{font-family:var(--head);font-size:18px}.mon button{width:44px;border-radius:50%;background:var(--rose-s);color:var(--rose);font-size:24px;line-height:1}
+
+/* แดชบอร์ด */
+.cols{display:grid;gap:0 14px}
+.income{background:var(--rose);color:#fff}.income .num{font-size:42px;line-height:1.2}.income small{font-size:16px;font-family:var(--body);font-weight:400}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.tiles .card{margin:0}
+.tiles .num{font-size:28px;display:block}
+.meter{height:14px;border-radius:99px;background:var(--mint-s);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;background:var(--mint);border-radius:99px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}.row:last-child{border:0}.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row.sum{font-size:18px;border-top:2px solid var(--line);border-bottom:0}
+.counts{display:flex;flex-wrap:wrap;gap:8px}.counts span{padding:6px 12px;border-radius:99px}
+
+/* สีเวร */
+.k0{background:#f6eef1}.k7{background:#ece4e8}.k1{background:#ffe59a}.k2{background:#d5cdfa}.k3{background:linear-gradient(120deg,#ffe59a 50%,#d5cdfa 50%)}.k4{background:#bfeadf}.k5{background:#ffcdbd}.k6{background:#cbe4fb}
+
+/* ปฏิทิน */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cal>span{text-align:center;font-size:13px;color:var(--mut)}
+.day{position:relative;padding:4px 0 5px;min-height:74px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;line-height:1.25;color:var(--ink)}
+.day small{font-size:12px}.day b{font-family:var(--head);font-size:15px;max-width:100%;white-space:nowrap;overflow:hidden}
+.day.empty{background:#fff;border:1.5px dashed #ecc3cf}.day.today{box-shadow:0 0 0 2.5px var(--rose)}
+.day u{position:absolute;top:-4px;right:-3px;width:16px;height:16px;border-radius:50%;background:var(--err);color:#fff;font:700 11px/16px var(--body);text-decoration:none}
+.hint{margin-bottom:12px}
+
+/* ฟอร์ม */
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px}.form label,.f{display:block;font-size:14px;color:var(--mut)}.form input{margin-top:4px;color:var(--ink)}.wide{grid-column:1/-1}
+details summary{cursor:pointer;font:600 17px/1.4 var(--head);min-height:32px}details[open]>summary{margin-bottom:10px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:10px}.soft{background:var(--rose-s);color:#8f2244;border-radius:14px;padding:8px 10px;font-weight:600}.danger{background:#fff;border:1.5px solid #e9b9a6;color:var(--err)}
+ul{padding-left:20px;margin:0 0 10px}code{display:block;white-space:pre-wrap;background:#fbf3f6;border-radius:12px;padding:10px;font-size:13px}
+
+/* แถบเมนูล่าง */
+nav{position:fixed;z-index:5;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(400px,calc(100% - 28px));display:flex;gap:6px;background:#fff;border-radius:99px;padding:6px;box-shadow:0 6px 24px #6b203840}
+nav button{flex:1;min-height:50px;border-radius:99px;display:flex;align-items:center;justify-content:center;gap:8px;font:600 16px var(--head);color:var(--mut)}
+nav button[aria-current=page]{background:var(--rose);color:#fff}nav svg{width:22px;height:22px;flex:none}
+
+/* หน้าต่างคีย์เวร */
+dialog{border:0;padding:14px 16px calc(16px + env(safe-area-inset-bottom));width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;color:var(--ink);background:#fff;margin:auto auto 0;border-radius:26px 26px 0 0}
+dialog::backdrop{background:#45283a80}
+.dh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.dh h2{margin:0;text-align:center}.dh button{width:48px;border-radius:50%;background:var(--rose-s);color:var(--rose);font-size:24px}
+.two-btn{display:flex;gap:8px;margin-top:8px}.day b.two{white-space:pre-line;font-size:13px;line-height:1.2;text-align:center}.chips{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chips button{min-height:50px;border-radius:16px;font:600 16px/1.2 var(--head);padding:2px;color:var(--ink)}
+.chips button[aria-pressed=true]{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--rose)}
+.time{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.time input{color:var(--ink);text-align:center;font-size:20px;font-weight:600}
+.ck{display:flex;align-items:center;gap:8px;min-height:40px;font-size:15px}
+.sumh{display:flex;align-items:baseline;justify-content:space-between;background:var(--mint-s);border-radius:16px;padding:8px 14px;margin:12px 0}.sumh .num{font-size:24px}
+.warn{color:var(--err);font-size:14px;min-height:21px}.go{display:grid;grid-template-columns:1fr 1.5fr;gap:10px;margin-top:12px}.go button{border-radius:16px;min-height:52px;font:600 17px var(--head)}.pri{background:var(--rose);color:#fff}
+#paper{display:none}
+
+@media(max-width:350px){.hero svg{width:80px}.income .num{font-size:34px}.tiles .num{font-size:23px}.tiles .card{padding:12px}.cal{gap:3px}.card{padding:12px}.day b{font-size:13px}.day b.two{font-size:11px}}
+@media(min-width:760px){.cols{grid-template-columns:1fr 1fr;align-items:start}.day{min-height:84px}.day b{font-size:19px}.day b.two{font-size:16px}.cal{gap:8px}.tools{grid-template-columns:repeat(4,1fr)}dialog{margin:auto;border-radius:26px}}
+@media print{body{background:#fff;font-size:11px}main,nav,dialog{display:none!important}#paper{display:block}#paper table{border-collapse:collapse;width:100%}#paper td,#paper th{border:1px solid #bbb;padding:2px 5px;text-align:center}#paper p{margin:4px 0}}
+</style></head><body>
+<main>
+<header>
+ <div class="hero">
+  <svg viewBox="0 0 120 112" aria-hidden="true"><path d="M26 58 22 26q0-5 5-3l22 13M94 58l4-32q0-5-5-3L71 36" fill="#fff" stroke="#45283a" stroke-width="3" stroke-linejoin="round"/><path d="M28 45 27 31l11 7zM92 45l1-14-11 7z" fill="#ffb3c4"/><path d="M28 112q0-24 32-24t32 24z" fill="#f48ba6" stroke="#45283a" stroke-width="3"/><ellipse cx="60" cy="64" rx="39" ry="31" fill="#fff" stroke="#45283a" stroke-width="3"/><path d="M37 37 33 14q27-12 54 0l-4 23q-23-8-46 0z" fill="#fff" stroke="#45283a" stroke-width="3" stroke-linejoin="round"/><path d="M60 15v14M53 22h14" stroke="#e0567c" stroke-width="5" stroke-linecap="round"/><path d="M40 64q5-6 10 0M70 64q5-6 10 0" fill="none" stroke="#45283a" stroke-width="3" stroke-linecap="round"/><path d="M53 73q3.500 5 7 0 3.500 5 7 0" fill="none" stroke="#45283a" stroke-width="2.500" stroke-linecap="round"/><ellipse cx="35" cy="74" rx="6" ry="4" fill="#ffc2d0"/><ellipse cx="85" cy="74" rx="6" ry="4" fill="#ffc2d0"/><path d="M60 110c-9-6-7-12-3-12 2 0 3 2 3 2s1-2 3-2c4 0 6 6-3 12z" fill="#fff"/></svg>
+  <div><h1 id="hi"></h1><p class="mut" id="say"></p></div>
+ </div>
+ <div class="mon"><button id="prev" aria-label="เดือนก่อนหน้า">‹</button><b id="mname" aria-live="polite"></b><button id="next" aria-label="เดือนถัดไป">›</button></div>
+</header>
+
+<section id="dash">
+ <div class="cols">
+  <div>
+   <div class="card income"><div>เงินเดือนที่ได้เดือนนี้</div><div class="num"><span id="money"></span> <small>บาท</small></div></div>
+   <div class="tiles">
+    <div class="card"><span class="mut">ชั่วโมงทำงานรวม</span><span class="num" id="tot"></span></div>
+    <div class="card"><span class="mut" id="otl"></span><span class="num" id="ot"></span></div>
+   </div>
+   <div class="card"><h2>ชั่วโมงตามเกณฑ์ รพ.</h2><div class="meter" role="meter" aria-label="ชั่วโมงตามเกณฑ์" aria-valuemin="0" id="mt"><i id="bar"></i></div><p class="mut" id="mtx"></p></div>
+  </div>
+  <div>
+   <div class="card"><h2>เวรเดือนนี้</h2><div class="counts" id="counts"></div></div>
+   <div class="card"><h2>ที่มาของเงินเดือน</h2><div id="brk"></div></div>
+  </div>
+ </div>
+</section>
+
+<section id="entry" hidden>
+ <div class="card"><h2>คีย์เวร</h2><p class="mut hint">แตะวันที่ แล้วเลือกเวร เวลาจะใส่ให้เอง</p><div class="cal" id="cal"></div></div>
+ <div class="card"><h2>ข้อมูลของฉัน</h2><div class="form" id="me"></div></div>
+ <div class="card"><h2>ไฟล์และข้อมูล</h2><div class="tools"><button class="soft" id="print">พิมพ์ / PDF</button><button class="soft" id="csv">ส่งออก Excel (CSV)</button><button class="soft" id="bk">สำรองข้อมูล</button><button class="soft" id="rs">เปิดไฟล์สำรอง</button><button class="soft danger wide" id="clr">ล้างเวรเดือนนี้</button></div><input id="file" type="file" accept=".json,application/json" hidden></div>
+ <details class="card"><summary>วิธีคิดชั่วโมง และสูตร Excel</summary>
+  <ul><li>ชั่วโมง = เวลาออก − เวลาเข้า ถ้าเวลาออกน้อยกว่าหรือเท่ากับเวลาเข้า ถือว่าออกวันถัดไป เช่น 19:00–07:00 = 12 และ 07:00–07:00 = 24</li><li>เข้า 05:00 ออก 07:00 ของอีกวัน (26 ชม.) ให้ติ๊ก “ออกวันถัดไป”</li><li>ทำ 2 ช่วง คิดทีละช่วงแล้วบวกกัน ไม่นับเวลาพักระหว่างช่วง</li><li>วันลา (Vac, ลาป่วย) ที่ไม่กรอกเวลา นับ 8 ชม.</li></ul>
+  <p class="mut">Excel: C=เวร, D–E=ช่วงที่ 1, F–G=ช่วงที่ 2 ใส่ที่ H5 แล้วลากลง (พิมพ์เวลาแบบ 07:00) ช่วงที่เกิน 24 ชม. ให้บวก +24 ต่อท้ายสูตรแถวนั้น</p>
+  <code>=IF(AND(COUNT(D5:G5)=0,OR(C5="Vac",C5="ลาป่วย")),8,ROUND(IF(COUNT(D5:E5)=2,MOD(E5-D5,1)*24+24*(D5=E5),0)+IF(COUNT(F5:G5)=2,MOD(G5-F5,1)*24+24*(F5=G5),0),2))</code></details>
+</section>
+</main>
+
+<nav aria-label="เมนูหลัก">
+ <button data-p="dash"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 11 12 4l8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1zM12 11v6M9 14h6"/></svg>แดชบอร์ด</button>
+ <button data-p="entry"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 20l1-5L16 4l4 4L9 19zM13 7l4 4"/></svg>คีย์ข้อมูล</button>
+</nav>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh"><button id="dp" aria-label="วันก่อนหน้า">‹</button><h2 id="dt"></h2><button id="dn" aria-label="วันถัดไป">›</button></div>
+ <div class="chips" id="chips"></div>
+ <label class="ck" style="margin-top:8px"><input type="checkbox" id="auto">เลือกเวรแล้วไปวันถัดไปเลย</label>
+ <div class="time"><label class="f">เข้า<input id="i1" inputmode="decimal" placeholder="--:--" autocomplete="off"></label><label class="f">ออก<input id="o1" inputmode="decimal" placeholder="--:--" autocomplete="off"></label></div>
+ <label class="ck" id="l1"><input type="checkbox" id="n1">ออกวันถัดไป</label>
+ <div class="two-btn"><button class="soft" id="add2">+ เพิ่มช่วงที่ 2</button><button class="soft danger" id="clrd">ล้างวันนี้</button></div>
+ <div id="p2"><div class="time"><label class="f">เข้า ช่วงที่ 2<input id="i2" inputmode="decimal" placeholder="--:--" autocomplete="off"></label><label class="f">ออก ช่วงที่ 2<input id="o2" inputmode="decimal" placeholder="--:--" autocomplete="off"></label></div>
+ <label class="ck" id="l2"><input type="checkbox" id="n2">ออกวันถัดไป</label></div>
+ <div class="sumh"><span>รวมวันนี้</span><span><span class="num" id="dh"></span> ชม.</span></div><p class="warn" id="dw" role="status"></p>
+ <div class="time"><label class="f">ชื่อเวรอื่น ๆ<input id="sx" style="font-size:16px;font-weight:400" autocomplete="off"></label><label class="f">หมายเหตุ<input id="note" style="font-size:16px;font-weight:400" autocomplete="off"></label></div>
+ <div class="go"><button class="soft" id="done">เสร็จแล้ว</button><button class="pri" id="nx">วันถัดไป</button></div>
+</dialog>
+<div id="paper"></div>
+
+<script>
+const $=id=>document.getElementById(id),KEY='shift-hours-v1';
+const M=['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'],DW=['อา','จ','อ','พ','พฤ','ศ','ส'],DF=['อาทิตย์','จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์','เสาร์'];
+const PRE={'ช':['07:00','19:00'],'ด':['19:00','07:00'],'ด17':['17:00','07:00'],'ช/ด':['07:00','07:00']};
+const CHIPS=['ช','ด','ด17','ช/ด','น','น/ด','หยุด','Vac','ลาป่วย'],LEAVE=/^(vac|vacation|ลาป่วย)/i,NOTIME=/^(vac|vacation|ลาป่วย|หยุด)/i;
+// รหัสที่เก็บในข้อมูล -> ชื่อที่แสดง (เก็บรหัสเดิมไว้เพื่อให้เปิดข้อมูลเก่าได้)
+const LB={'ช':'เช้า','ด':'ดึก','ด17':'ดึก17','ช/ด':'เช้า/ดึก','น':'ออกหน่วย','น/ด':'ออกหน่วย/ดึก'},lb=s=>LB[s]||s||'';
+const CAL={'ช/ด':'เช้า/\nดึก','น':'ออก\nหน่วย','น/ด':'ออกหน่วย\n/ดึก'};
+const cls=s=>!s?'k0':s=='หยุด'?'k7':s=='ช'?'k1':/^ด/.test(s)?'k2':s=='ช/ด'?'k3':/^vac/i.test(s)?'k4':/^ลา/.test(s)?'k5':'k6';
+const NOW=(d=>(d.getFullYear()+543)+'-'+String(d.getMonth()+1).padStart(2,'0'))(new Date());
+let DB={months:{},pay:{salary:0,lic:0,col:0,rate:0},last:NOW};
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.months&&s.pay)DB=s}catch(e){}
+DB.name??='';DB.hosp??='';
+if(!/^\d{4}-\d{2}$/.test(DB.last))DB.last=NOW;
+let day=1,page='dash',show2=false;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
+const ym=()=>[+DB.last.slice(0,4)-543,+DB.last.slice(5)-1];
+const month=()=>DB.months[DB.last]||(DB.months[DB.last]={req:168,night:0,days:{}});
+const ndays=()=>{const[y,m]=ym();return new Date(y,m+1,0).getDate()},dow=d=>{const[y,m]=ym();return new Date(y,m,d).getDay()};
+function norm(v){v=v.trim();if(!v)return'';let m=v.match(/^(\d{1,2})(?:[:.](\d{2}))?$/)||v.match(/^(\d{1,2})(\d{2})$/);if(!m)return null;let h=+m[1],n=+(m[2]||0);if(h==24&&!n)h=0;return h<24&&n<60?String(h).padStart(2,'0')+':'+String(n).padStart(2,'0'):null}
+const min=t=>+t.slice(0,2)*60 + +t.slice(3);
+function span(a,b,nx){if(!a||!b)return null;const s=min(a);let d=min(b)-s;if(d<=0||nx)d+=1440;return[s,s+d]}
+function calc(r){const a=span(r.i1,r.o1,r.n1),b=span(r.i2,r.o2,r.n2),w=[];
+ let h=((a?a[1]-a[0]:0)+(b?b[1]-b[0]:0))/60;
+ if(!a&&!b&&LEAVE.test(r.s||''))h=8;
+ if(!!r.i1!=!!r.o1||!!r.i2!=!!r.o2)w.push('กรอกเวลาไม่ครบ');
+ else if(r.s&&!h&&r.s!='หยุด')w.push('เวรนี้ยังไม่มีเวลา กรอกเวลาเข้า–ออกด้วยนะ');
+ if(a&&b&&Math.max(a[0],b[0])<Math.min(a[1],b[1]))w.push('2 ช่วงเวลาซ้อนกัน');
+ if(h>24)w.push('เกิน 24 ชม.');return{h,w}}
+const fmt=n=>(Math.round(n*100)/100).toLocaleString('th-TH');
+const el=(t,p={},...c)=>{const e=Object.assign(document.createElement(t),p);e.append(...c);return e};
+function sums(){const m=month();let t=0;const cnt={};for(let d=1;d<=ndays();d++){const r=m.days[d];if(!r)continue;const h=calc(r).h;t+=h;if(r.s)cnt[r.s]=(cnt[r.s]||0)+1}
+ const ot=t-m.req,p=DB.pay,otm=Math.max(ot,0)*p.rate;return{t,ot,otm,cnt,money:p.salary+p.lic+p.col+otm+(m.night||0)}}
+
+function render(){const m=month(),s=sums(),p=DB.pay,[y,mo]=ym();
+ $('mname').textContent=M[mo]+' '+(y+543);
+ const nick=(DB.name||'').trim().replace(/^(นางสาว|นาง|นาย|น\.ส\.)\s*/,'').split(/\s+/)[0];
+ $('hi').textContent=nick?'สวัสดี คุณ'+nick:'สวัสดี';
+ $('say').textContent=!p.salary?'เริ่มจากใส่ชื่อและเงินเดือน ในหน้าคีย์ข้อมูลนะ':!s.t?'เดือนนี้ยังไม่มีเวร ไปคีย์กันเลย':s.ot<0?'อีก '+fmt(-s.ot)+' ชม. ก็ครบแล้ว สู้ ๆ นะ':s.ot>0?'ครบชั่วโมงแล้ว อย่าลืมพักผ่อนด้วยนะ':'ครบชั่วโมงพอดี เก่งมาก';
+ $('money').textContent=fmt(s.money);$('tot').textContent=fmt(s.t);$('ot').textContent=fmt(Math.abs(s.ot));$('otl').textContent=s.ot<0?'ยังขาดชั่วโมง':'ชั่วโมง OT';
+ const pc=m.req>0?Math.min(100,s.t/m.req*100):100;$('bar').style.width=pc+'%';$('mt').setAttribute('aria-valuemax',m.req);$('mt').setAttribute('aria-valuenow',Math.min(s.t,m.req));
+ $('mtx').textContent='ทำแล้ว '+fmt(s.t)+' จาก '+fmt(m.req)+' ชม.'+(s.ot>0?' เกินมาเป็น OT '+fmt(s.ot)+' ชม.':'');
+ const keys=Object.keys(s.cnt).sort((a,b)=>(CHIPS.indexOf(a)+99)%99-(CHIPS.indexOf(b)+99)%99);
+ $('counts').replaceChildren(...keys.length?keys.map(k=>el('span',{className:cls(k)},el('b',{textContent:lb(k)}),' '+s.cnt[k]+' วัน')):[el('p',{className:'mut',textContent:'ยังไม่มีเวร'})]);
+ const row=(a,b,c='')=>el('div',{className:'row '+c},el('span',{textContent:a}),el('b',{textContent:fmt(b)}));
+ $('brk').replaceChildren(row('ฐานเงินเดือน',p.salary),row('ใบประกอบ',p.lic),row('ค่าครองชีพ',p.col),row('OT '+fmt(Math.max(s.ot,0))+' ชม. × '+fmt(p.rate),s.otm),row('ค่าเวรดึก',m.night||0),row('รวม (บาท)',s.money,'sum'));
+ // ปฏิทิน
+ const now=new Date(),cells=DW.map(x=>el('span',{textContent:x}));
+ for(let d=1;d<=ndays();d++){const r=m.days[d]||{},c=calc(r),b=el('button',{className:'day '+(r.s||c.h?cls(r.s):'empty')},el('small',{textContent:d}),el('b',{className:CAL[r.s]?'two':'',textContent:CAL[r.s]||lb(r.s)}),el('small',{textContent:c.h?fmt(c.h)+' ชม.':''}));
+  if(d==1)b.style.gridColumnStart=dow(1)+1;
+  if(now.getFullYear()==y&&now.getMonth()==mo&&now.getDate()==d)b.classList.add('today');
+  if(c.w.length)b.append(el('u',{textContent:'!'}));
+  b.setAttribute('aria-label','วันที่ '+d+' '+(lb(r.s)||'ว่าง')+' '+fmt(c.h)+' ชั่วโมง'+(c.w.length?' '+c.w.join(' '):''));b.onclick=()=>openDay(d);cells.push(b)}
+ $('cal').replaceChildren(...cells);
+ // หน้าพิมพ์
+ const tb=el('table'),tr=(t,a)=>tb.append(el('tr',{},...a.map(x=>el(t,{textContent:x??''}))));
+ tr('th',['วันที่','เวร','เข้า 1','ออก 1','เข้า 2','ออก 2','ชั่วโมง','หมายเหตุ']);
+ for(let d=1;d<=ndays();d++){const r=m.days[d]||{},h=calc(r).h;tr('td',[d+' '+DW[dow(d)],lb(r.s),r.i1,r.o1,r.i2,r.o2,h?fmt(h):'–',r.note])}
+ $('paper').replaceChildren(el('h2',{textContent:'ตารางเวร '+$('mname').textContent}),el('p',{textContent:[DB.name,DB.hosp].filter(Boolean).join(' · ')}),tb,el('p',{textContent:'ชั่วโมงรวม '+fmt(s.t)+' · เกณฑ์ '+fmt(m.req)+' · '+$('otl').textContent+' '+fmt(Math.abs(s.ot))+' · เงินเดือนที่ได้ '+fmt(s.money)+' บาท'}))}
+
+function fillMe(){const m=month(),F=[[DB,'name','ชื่อ-นามสกุล',1],[DB,'hosp','โรงพยาบาล',1],[DB.pay,'salary','ฐานเงินเดือน (บาท)'],[DB.pay,'rate','ค่า OT ต่อชั่วโมง'],[DB.pay,'lic','ใบประกอบ'],[DB.pay,'col','ค่าครองชีพ'],[m,'req','ชั่วโมงเกณฑ์เดือนนี้'],[m,'night','ค่าเวรดึกเดือนนี้']];
+ $('me').replaceChildren(...F.map(([o,k,t,txt])=>{const i=el('input',txt?{type:'text',value:o[k]||'',autocomplete:'off'}:{type:'number',inputMode:'decimal',min:0,value:o[k]||0});
+  i.oninput=()=>{o[k]=txt?i.value:Math.max(0,+i.value||0);save();render()};if(!txt)i.onfocus=()=>i.select();return el('label',{className:txt?'wide':''},t,i)}))}
+
+// หน้าต่างคีย์เวรรายวัน
+const rec=()=>{const m=month();return m.days[day]||(m.days[day]={})};
+$('chips').append(...CHIPS.map(s=>el('button',{className:cls(s),value:s,textContent:lb(s),onclick:()=>pick(s,true)})));
+function openDay(d){day=d;show2=false;fillDay();if(!$('dlg').open)$('dlg').showModal()}
+function commit(){save();render();fillDay()}
+function fillDay(){const r=month().days[day]||{},c=calc(r),[,mo]=ym();
+ $('dt').textContent='วัน'+DF[dow(day)]+'ที่ '+day+' '+M[mo];
+ $('dp').disabled=day<=1;$('dn').disabled=day>=ndays();$('dp').style.opacity=day<=1?.3:1;$('dn').style.opacity=day>=ndays()?.3:1;
+ $('nx').textContent=day>=ndays()?'ครบเดือนแล้ว':'วันถัดไป';
+ [...$('chips').children].forEach(b=>b.setAttribute('aria-pressed',(r.s||'')==b.value));
+ for(const k of['i1','o1','i2','o2']){$(k).value=r[k]||'';$(k).classList.remove('bad')}
+ for(const n of[1,2]){const a=r['i'+n],b=r['o'+n],auto=!!(a&&b&&min(b)<=min(a));$('n'+n).checked=auto||!!r['n'+n];$('n'+n).disabled=auto;$('l'+n).style.visibility=a&&b?'':'hidden'}
+ const two=show2||!!(r.i2||r.o2);$('p2').hidden=!two;$('add2').hidden=two;
+ $('sx').value=CHIPS.includes(r.s)?'':r.s||'';$('note').value=r.note||'';
+ $('dh').textContent=fmt(c.h);$('dw').textContent=c.w.join(' · ');$('auto').checked=!!DB.auto}
+function pick(s,chip){const r=rec(),p=PRE[s];if(s!=r.s||p||!s||NOTIME.test(s))Object.assign(r,{s,i1:p?p[0]:'',o1:p?p[1]:'',n1:false,i2:'',o2:'',n2:false});
+ show2=false;commit();if(chip&&DB.auto&&(p||NOTIME.test(s))&&day<ndays())openDay(day+1)}
+for(const k of['i1','o1','i2','o2'])$(k).onchange=()=>{const v=norm($(k).value);if(v===null){$(k).classList.add('bad');$('dw').textContent='เวลาไม่ถูกต้อง พิมพ์แบบ 7, 0530 หรือ 19.00';return}rec()[k]=v;if(k[1]=='2')show2=true;commit()};
+for(const n of['n1','n2'])$(n).onchange=()=>{rec()[n]=$(n).checked;commit()};
+$('sx').onchange=()=>{let v=$('sx').value.trim();v=Object.keys(LB).find(k=>LB[k]==v)||v;if(v){const r=rec();if(CHIPS.includes(v)||NOTIME.test(v))pick(v);else{r.s=v;commit()}}else if(!CHIPS.includes(rec().s))pick('')};
+$('note').onchange=()=>{rec().note=$('note').value;save();render()};
+$('clrd').onclick=()=>pick('');$('add2').onclick=()=>{show2=true;fillDay();$('i2').focus()};
+$('auto').onchange=()=>{DB.auto=$('auto').checked;save()};
+$('dp').onclick=()=>day>1&&openDay(day-1);$('dn').onclick=()=>day<ndays()&&openDay(day+1);
+$('nx').onclick=()=>day<ndays()?openDay(day+1):$('dlg').close();$('done').onclick=()=>$('dlg').close();
+$('dlg').onclick=e=>{if(e.target==$('dlg')&&e.clientY<$('dlg').getBoundingClientRect().top)$('dlg').close()};
+
+function go(p){page=p;$('dash').hidden=p!='dash';$('entry').hidden=p!='entry';document.querySelectorAll('nav button').forEach(b=>b.dataset.p==p?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));scrollTo(0,0)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.p));
+function shift(n){const[y,m]=ym(),d=new Date(y,m+n,1);DB.last=(d.getFullYear()+543)+'-'+String(d.getMonth()+1).padStart(2,'0');month();save();render();fillMe()}
+$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);
+async function dl(name,text,type){
+ // iPhone/iPad: เปิดแผ่นแชร์เพื่อบันทึกลงแอปไฟล์
+ if(/iPhone|iPad/.test(navigator.userAgent)||(navigator.maxTouchPoints>1&&/Mac/.test(navigator.userAgent))){const f=new File([text],name,{type});if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]});return}catch(e){if(e.name=='AbortError')return}}}
+ const a=el('a',{href:URL.createObjectURL(new Blob([text],{type})),download:name});a.click()}
+$('print').onclick=()=>print();
+$('clr').onclick=()=>{if(confirm('ล้างเวรทั้งหมดของ '+$('mname').textContent+' ?')){month().days={};save();render()}};
+$('csv').onclick=()=>{const m=month(),q=v=>'"'+String(v??'').replace(/"/g,'""')+'"',rows=[['วันที่','เวร','เข้า1','ออก1','เข้า2','ออก2','รวมชั่วโมง','หมายเหตุ']];
+ for(let d=1;d<=ndays();d++){const r=m.days[d]||{};rows.push([d,lb(r.s),r.i1,r.o1,r.i2,r.o2,calc(r).h,r.note])}
+ rows.push(['รวม','','','','','',sums().t,'']);dl('ตารางเวร '+DB.last+'.csv','\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),'text/csv')};
+$('bk').onclick=()=>dl('สำรองตารางเวร '+new Date().toLocaleDateString('sv')+'.json',JSON.stringify(DB),'application/json');
+$('rs').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{const s=JSON.parse(await e.target.files[0].text());if(!s.months||!s.pay)throw 0;DB=s;save();location.reload()}catch(x){alert('ไฟล์สำรองไม่ถูกต้อง')}e.target.value=''};
+render();fillMe();go('dash');
+navigator.storage?.persist?.().catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol=='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
